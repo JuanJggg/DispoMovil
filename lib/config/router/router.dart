@@ -1,0 +1,34 @@
+import 'package:hello/presentation/Screen/Screen.dart';
+import 'app_router.dart';
+import 'package:flutter/material.dart';
+
+class Routers {
+
+  static final List<AppRouter> routes = [
+    AppRouter(
+      patch: '/',
+      title: 'Home',
+      icon: Icons.home,
+      descripcion: 'Esto es una descripcion de casa',
+      builder: (context) => const HomeScreen(),
+    ),
+    AppRouter(
+      patch: '/button',
+      title: 'Button',
+      icon: Icons.add,
+      descripcion: 'Esto es una descripcion de button',
+      builder: (context) => const ButtonScreep(),
+    ),
+    AppRouter(
+      patch: '/card',
+      title: 'Card',
+      icon: Icons.card_travel,
+      descripcion: 'Esto es una descripcion de card',
+      builder: (context) => const CardScreen(),
+    ),
+  ];
+
+  static route() => {
+    for (var pages in routes) pages.patch: pages.builder
+  };
+}
