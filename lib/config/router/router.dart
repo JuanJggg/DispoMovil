@@ -26,6 +26,13 @@ class Routers {
       descripcion: 'Esto es una descripcion de card',
       builder: (context) => const CardScreen(),
     ),
+    AppRouter(
+      patch: '/form',
+      title: 'Formulario',
+      icon: Icons.format_align_center,
+      descripcion: 'Esto es una descripcion de formulario',
+      builder: (context) => const FormScreen(),
+    ),
   ];
 
   static route() => {
