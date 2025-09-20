@@ -33,6 +33,13 @@ class Routers {
       descripcion: 'Esto es una descripcion de formulario',
       builder: (context) => const FormScreen(),
     ),
+    AppRouter(
+      patch: '/contador',
+      title: 'Contador',
+      icon: Icons.timer,
+      descripcion: 'Esto es una descripcion de contador',
+      builder: (context) => const ContadorScreen(),
+    ),
   ];
 
   static route() => {
