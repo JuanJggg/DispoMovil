@@ -35,6 +35,42 @@ class ListCharacter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return ListView.builder(
+      itemCount: characters.length,
+      itemBuilder: (context, index) {
+        final size = MediaQuery.of(context).size;
+        NarutoCharacter pj = characters[index];
+        return ListTile(
+          onTap: () {
+            print("Di Tap");
+          },
+          title: Row(
+            children: [
+              Image.network(pj.images[0],
+                width: size.width * 0.3,
+                height: size.height * 0.2,
+              ),
+              SizedBox(
+                width: size.width * 0.7,
+                child: Column(
+                  children: [
+                    Text(pj.name),
+                    Wrap(
+                      spacing: 8.0,
+                      runSpacing: 8.0,
+                      children: pj.jutsu.take(5).map((re) {
+                        return Chip(
+                          label: Text(re),
+                        );
+                      }).toList(),
+                    )
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
