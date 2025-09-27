@@ -1,4 +1,5 @@
 import 'package:hello/presentation/Screen/Screen.dart';
+import 'package:hello/presentation/Screen/peticion/peticion.dart';
 import 'app_router.dart';
 import 'package:flutter/material.dart';
 
@@ -39,6 +40,13 @@ class Routers {
       icon: Icons.timer,
       descripcion: 'Esto es una descripcion de contador',
       builder: (context) => const ContadorScreen(),
+    ),
+    AppRouter(
+      patch: '/peticion',
+      title: 'Peticion',
+      icon: Icons.person,
+      descripcion: 'Esto es una descripcion de peticion',
+      builder: (context) => const PeticionScreen(),
     ),
   ];
 
